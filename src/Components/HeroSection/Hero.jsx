@@ -3,35 +3,34 @@ import Image1 from "../HeroSection/photo-1501785888041-af3ef285b470.avif";
 
 function Hero() {
   return (
-    <div>
-      <div className="grid grid-cols-1 grid-rows-1">
-
+    <>
+      <section className="grid grid-cols-1">
         {/* Image */}
         <img
           src={Image1}
-          alt="Hero Image"
-          className="col-start-1 row-start-1 w-full h-[360px] sm:h-[450px] lg:h-[550px] object-cover"
+          alt="Travelers looking at snowy mountains"
+          className="col-start-1 row-start-1 w-full h-[400px] sm:h-[450px] lg:h-[560px] object-cover object-center"
         />
 
         {/* Dark overlay */}
-        <div className="col-start-1 row-start-1 bg-gradient-to-t from-black/70 via-black/20 to-transparent"></div>
+        <div className="col-start-1 row-start-1 bg-gradient-to-t from-black/75 via-black/30 to-transparent" />
 
         {/* Text */}
-        <div className="col-start-1 row-start-1 self-end pb-6 sm:pb-10 lg:pb-16 px-5 md:px-10 text-white z-10">
-
-          <h1 className="text-3xl sm:text-5xl lg:text-6xl max-w-[320px] sm:max-w-[70%] font-bold leading-tight">
-            The best journeys are shared.
+        <div className="col-start-1 row-start-1 self-end z-10 text-white px-5 pb-5 sm:px-10 sm:pb-8 lg:px-32 lg:pb-8">
+          <h1 className="text-3xl sm:text-5xl lg:text-7xl font-bold leading-tight sm:leading-tight lg:leading-[1.1]">
+            The best journeys
+            <br />
+            are shared.
           </h1>
 
-          <p className="text-base sm:text-xl mt-3 max-w-[220px] sm:max-w-none">
+          <p className="mt-3 lg:mt-4 max-w-[240px] sm:max-w-none text-base sm:text-xl lg:text-2xl">
             Explore new places and meet people who love to travel.
           </p>
-
         </div>
-      </div>
+      </section>
 
       <Explore />
-    </div>
+    </>
   );
 }
 

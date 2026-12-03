@@ -4,7 +4,7 @@ function Explore() {
   return (
     <>
       <div className="bg-white mt-10 px-3 md:px-5 py-3 flex flex-col gap-y-2 items-center justify-center text-xs gap-2">
-        <h1 className="text-4xl text-[#294665]  font-Arial font-bold">
+        <h1 className="text-2xl lg:text-5xl  text-[#294665]  font-Arial font-bold">
           Explore{" "}
           <span className="font-Segoe UI font-Regular"> popular trips </span>
         </h1>

@@ -21,57 +21,74 @@ function Destination() {
       id: 3,
       image: Jaipur,
       title: "Jaipur",
-      description: "Rajsthan",
+      description: "Rajasthan",
     },
   ];
+
   return (
     <>
-      <div className="bg-white mt-15 p-15 flex flex-col items-center justify-center gap-8">
-        <div className=" flex w-[100%] flex-col  gap-2 text-lg  items-center justify-center">
-          <h1 className="text-2xl font-bold text-[#294665]">
+      <div className="w-full bg-white mt-10 px-4 sm:px-8 lg:px-20 py-12 flex flex-col items-center gap-8">
+        <div className="w-full flex flex-col gap-2 items-center text-center">
+          <h1 className="text-xl lg:text-5xl font-bold text-[#294665]">
             Explore By Destination
           </h1>
-        <p className="text-lg  text-[#61738b]">
-          Browse trips by the places you want to visit
-        </p>
-      </div>
-      <div className="flex items-center justify-center gap-4 flex-wrap">
-        {images.map((item, index) => (
-          <div className="flex flex-col overflow-hidden  shadow-md min-h-[250px]" key={index}>
-            <img
-              src={item.image}
-              className="h-[300px] w-[350px] object-cover"
-            />{" "}
-            <div className="flex justify-between px-3 items-center">
-              <div className=" py-3">
-                <h2 className="text-xl font-bold">{item.title} </h2>
-                <p className=" text-[#61738b] text-sm"> {item.description} </p>
-              </div>
-              <div>
-                <svg
-                svg className="text-blue-600"
-                  xmlns="http://www.w3.org/2000/svg"
-                  width="24"
-                  height="24"
-                  viewBox="0 0 24 24"
-                  fill="none"
+          <div>
+            <h1>
+              Browse trips by the
+              <span className="hidden lg:inline">
+                {" "}
+                places you want to visit
+              </span>
+              <span className="lg:hidden"> Places</span>
+            </h1>
 
-                  stroke="currentColor"
-                  strokeWidth="2"
-                  strokeLinecap="round"
-                  strokeLinejoin="round"
-                >
-                  <path d="M5 12h14" />
-                  <path d="m12 5 7 7-7 7" />
-                </svg>
+         
+          </div>
+        </div>
+
+        <div className="w-full grid grid-cols-1 sm:grid-cols-2 lg:px-7 lg:grid-cols-3 gap-6">
+          {images.map((item) => (
+            <div
+              className="w-full overflow-hidden shadow-md rounded-lg"
+              key={item.id}
+            >
+              <img
+                src={item.image}
+                alt={item.title}
+                className="w-full h-[250px] sm:h-[280px] lg:h-[300px] object-cover"
+              />
+
+              <div className="flex justify-between px-4 items-center">
+                <div className="py-4">
+                  <h2 className="text-xl font-bold">{item.title}</h2>
+
+                  <p className="text-[#61738b] text-sm">{item.description}</p>
+                </div>
+
+                <div>
+                  <svg
+                    className="text-blue-600"
+                    xmlns="http://www.w3.org/2000/svg"
+                    width="24"
+                    height="24"
+                    viewBox="0 0 24 24"
+                    fill="none"
+                    stroke="currentColor"
+                    strokeWidth="2"
+                    strokeLinecap="round"
+                    strokeLinejoin="round"
+                  >
+                    <path d="M5 12h14" />
+                    <path d="m12 5 7 7-7 7" />
+                  </svg>
+                </div>
               </div>
             </div>
-          </div>
-        ))}
+          ))}
+        </div>
       </div>
-     
-    </div>
-    <Traveller/>
+
+      <Traveller />
     </>
   );
 }
