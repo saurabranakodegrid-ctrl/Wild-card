@@ -29,7 +29,7 @@ function Hero() {
         </div>
       </section>
 
-      <Explore />
+      {/* <Explore /> */}
     </>
   );
 }

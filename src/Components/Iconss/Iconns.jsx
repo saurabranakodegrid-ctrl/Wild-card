@@ -45,12 +45,12 @@ function Iconns() {
 
   return (
     <>
-      <section className="w-full bg-[#f0f7ff] py-12 lg:py-20">
-        <div className="w-full max-w-5xl lg:max-w-none mx-auto grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8 lg:gap-12 px-4 lg:px-10">
+      <section className="w-full bg-[#f0f7ff] py-6 lg:py-15 sm:px-28 px-2 ">
+        <div className="w-full max-w-5xl lg:max-w-none mx-auto grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8 lg:gap-12 ">
           {items.map((item) => (
             <div
               key={item.title}
-              className="w-full min-w-0 h-full flex flex-col items-center text-center p-6"
+              className="w-full min-w-0 h-full flex flex-col items-center text-center "
             >
               <div className="w-16 h-16 rounded-full bg-[#dbeeff] text-[#0f4c8a] flex items-center justify-center">
                 {item.icon}
@@ -60,7 +60,7 @@ function Iconns() {
                 {item.title}
               </h2>
 
-              <p className="text-lg leading-8 text-[#61738b] max-w-sm">
+              <p className="text-lg leading-8 text-[#61738b] text-center md:max-w-[280px] max-w-full">
                 {item.description}
               </p>
             </div>
@@ -68,7 +68,7 @@ function Iconns() {
         </div>
       </section>
 
-      <Destination />
+      {/* <Destination /> */}
     </>
   );
 }
