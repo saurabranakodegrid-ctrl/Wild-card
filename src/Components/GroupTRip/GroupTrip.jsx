@@ -1,10 +1,15 @@
 import { useState } from "react";
 import { useParams } from "react-router-dom";
 import { trips } from "../Explore/ImageSection/Image";
+import { treks } from "../NavTrips/Navtrips";
 
 function GroupTrip() {
   const { id } = useParams();
-  const trip = trips.find((t) => t.id === Number(id));
+  // "g-1" jaisi id Group Trips ki hai, baaki Home ki
+  const groupTrip = treks.find((t) => `g-${t.id}` === id);
+  const trip = groupTrip
+    ? { ...groupTrip, price: `₹${groupTrip.price.toLocaleString("en-IN")}` }
+    : trips.find((t) => t.id === Number(id));
   const [openDay, setOpenDay] = useState(null);
 
   if (!trip) return <p className="p-10">Trip nahi mili</p>;
@@ -14,7 +19,7 @@ function GroupTrip() {
       <img
         src={trip.image}
         alt={trip.title}
-        className="w-full h-64 lg:h-[450px] object-cover"
+       className="block w-full h-[240px] sm:h-[300px]  lg:h-[500px] object-cover"
       />
 
       <div className="grid lg:grid-cols-3 gap-8 mt-6">
@@ -26,35 +31,42 @@ function GroupTrip() {
           </p>
           <p className="mt-4 text-gray-500">{trip.description}</p>
 
-          <h2 className="text-xl font-bold mt-6">Trip highlights</h2>
-          <p className="text-gray-500 text-sm">{trip.highlights.join(" / ")}</p>
+          {trip.highlights && (
+            <>
+              <h2 className="text-xl font-bold mt-6">Trip highlights</h2>
+              <p className="text-gray-500 text-sm">{trip.highlights.join(" / ")}</p>
+            </>
+          )}
+          {trip.itinerary && (
+            <>
+              <h2 className="text-xl font-bold mt-8 mb-3">Itinerary</h2>
+              <div className="flex flex-col gap-2">
+                {trip.itinerary.map((day, i) => (
+                  <div key={i}>
+                    {/* Heading box */}
+                    <button
+                      type="button"
+                      onClick={() => setOpenDay(openDay === i ? null : i)}
+                      className="w-full flex items-center text-left border border-gray-200 rounded"
+                    >
+                      <span className="bg-blue-800 text-white font-bold px-4 py-3">
+                        Day {i + 1}
+                      </span>
+                      <span className="flex-1 px-3 font-semibold">{day.title}</span>
+                      <span className="px-3">{openDay === i ? "▲" : "▼"}</span>
+                    </button>
 
-          <h2 className="text-xl font-bold mt-8 mb-3">Itinerary</h2>
-          <div className="flex flex-col gap-2">
-            {trip.itinerary.map((day, i) => (
-              <div key={i}>
-                {/* Heading box */}
-                <button
-                  type="button"
-                  onClick={() => setOpenDay(openDay === i ? null : i)}
-                  className="w-full flex items-center text-left border border-gray-200 rounded"
-                >
-                  <span className="bg-blue-800 text-white font-bold px-4 py-3">
-                    Day {i + 1}
-                  </span>
-                  <span className="flex-1 px-3 font-semibold">{day.title}</span>
-                  <span className="px-3">{openDay === i ? "▲" : "▼"}</span>
-                </button>
-
-                {/* Detail box, heading ke bilkul niche */}
-                {openDay === i && (
-                  <div className="border border-gray-200 border-t-0 rounded-b bg-blue-50 p-3 text-sm text-gray-600">
-                    {day.detail}
+                    {/* Detail box, heading ke bilkul niche */}
+                    {openDay === i && (
+                      <div className="border border-gray-200 border-t-0 rounded-b bg-blue-50 p-3 text-sm text-gray-600">
+                        {day.detail}
+                      </div>
+                    )}
                   </div>
-                )}
+                ))}
               </div>
-            ))}
-          </div>
+            </>
+          )}
         </div>
 
         {/* Right */}
@@ -98,11 +110,13 @@ function GroupTrip() {
             </button>
           </form>
 
-          <div>
-            <h3 className="font-bold text-2xl">Inclusions & exclusions</h3>
-            <p className="text-sm text-gray-600 mt-2">Included: {trip.inclusions}</p>
-            <p className="text-sm mt-2 text-gray-600">Extra: {trip.exclusions}</p>
-          </div>
+          {trip.inclusions && (
+            <div>
+              <h3 className="font-bold text-2xl">Inclusions & exclusions</h3>
+              <p className="text-sm text-gray-600 mt-2">Included: {trip.inclusions}</p>
+              <p className="text-sm mt-2 text-gray-600">Extra: {trip.exclusions}</p>
+            </div>
+          )}
 
           <div>
             <h1 className="font-bold text-2xl">Dates & Pricing</h1>

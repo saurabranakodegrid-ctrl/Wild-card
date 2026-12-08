@@ -1,5 +1,5 @@
 import { useState } from "react";
-import image1 from "../kashmir.png";
+import image1 from "../3245.jpg";
 import image2 from "./kullumanali.png";
 import image3 from "../kedarnath.png";
 import image4 from "../Dharamshala.avif";

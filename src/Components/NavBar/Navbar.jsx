@@ -66,10 +66,15 @@ function Navbar() {
               <span>wilderway@yopmail.com</span>
             </div>
           </div>
-
-          <Link to="/login" onClick={closeMenu}>
-            Login/Signup
-          </Link>
+          <div className="flex gap-1">
+            <Link to="/login" onClick={closeMenu}>
+              Login
+            </Link>
+            <span>/</span>
+            <Link to="/signup" onClick={closeMenu}>
+              Signup
+            </Link>
+          </div>
         </div>
       </div>
 
@@ -87,7 +92,9 @@ function Navbar() {
                 <NavLink
                   to={link.path}
                   className={({ isActive }) =>
-                    isActive ? "text-sky-500" : "text-blue-900 hover:text-sky-400"
+                    isActive
+                      ? "text-sky-500"
+                      : "text-blue-900 hover:text-sky-400"
                   }
                 >
                   {link.name}
@@ -117,19 +124,21 @@ function Navbar() {
         {/* Mobile Links */}
         {open && (
           <ul className="lg:hidden bg-slate-700 text-white px-6 py-4 flex flex-col gap-4 font-semibold">
-            {[...links, { name: "Contact Us", path: "/contact" }].map((link) => (
-              <li key={link.path}>
-                <NavLink
-                  to={link.path}
-                  onClick={closeMenu}
-                  className={({ isActive }) =>
-                    isActive ? "block text-sky-400" : "block"
-                  }
-                >
-                  {link.name}
-                </NavLink>
-              </li>
-            ))}
+            {[...links, { name: "Contact Us", path: "/contact" }].map(
+              (link) => (
+                <li key={link.path}>
+                  <NavLink
+                    to={link.path}
+                    onClick={closeMenu}
+                    className={({ isActive }) =>
+                      isActive ? "block text-sky-400" : "block"
+                    }
+                  >
+                    {link.name}
+                  </NavLink>
+                </li>
+              )
+            )}
           </ul>
         )}
       </header>

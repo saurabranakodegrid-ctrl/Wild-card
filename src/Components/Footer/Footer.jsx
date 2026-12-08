@@ -1,4 +1,4 @@
-
+import { Link } from "react-router-dom";
 function Footer() {
   return (
     <div className="bg-blue-950 p-3 lg:px-22 lg:p-10">
@@ -34,13 +34,13 @@ function Footer() {
           <div className="text-white font-bold">
             <h1>Explore</h1>
 
-            <ul className="flex flex-col gap-y-2 mt-3 font-light text-gray-300">
-              <li>Home</li>
-              <li>About Us</li>
-              <li>Group Trips</li>
-              <li>Custom Trips</li>
-              <li>Contact Us</li>
-            </ul>
+<ul className="flex flex-col gap-y-2 mt-3 font-light text-gray-300">
+  <li><Link to="/" className="hover:text-sky-400">Home</Link></li>
+  <li><Link to="/about" className="hover:text-sky-400">About Us</Link></li>
+  <li><Link to="/group-trips" className="hover:text-sky-400">Group Trips</Link></li>
+  <li><Link to="/custom-trips" className="hover:text-sky-400">Custom Trips</Link></li>
+  <li><Link to="/contact" className="hover:text-sky-400">Contact Us</Link></li>
+</ul>
 
             {/* Mobile Icons - Explore ke niche */}
             <div className="flex items-center gap-3 mt-5 lg:hidden">

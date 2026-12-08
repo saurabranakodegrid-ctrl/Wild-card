@@ -9,7 +9,7 @@ function Hero() {
         <img
           src={Image1}
           alt="Travelers looking at snowy mountains"
-          className="col-start-1 row-start-1 w-full h-[400px] sm:h-[450px] lg:h-[560px] object-cover object-center"
+          className="col-start-1 row-start-1 w-full h-[400px] sm:h-[450px] lg:h-[600px] object-cover object-center"
         />
 
         {/* Dark overlay */}
