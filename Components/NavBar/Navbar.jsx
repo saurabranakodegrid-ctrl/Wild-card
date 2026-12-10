@@ -1,11 +1,18 @@
-import { useState } from "react";
+import { useEffect, useState } from "react";
+import { Link, NavLink } from "react-router-dom";
 import image from "../NavBar/download 1.png";
 
-const links = ["Home", "About Us", "Group Trips", "Custom Trips"];
+const links = [
+  { name: "Home", path: "/" },
+  { name: "About Us", path: "/about" },
+  { name: "Group Trips", path: "/group-trips" },
+  { name: "Custom Trips", path: "/custom-trips" },
+];
 
 function Navbar() {
   const [open, setOpen] = useState(false);
-
+  const closeMenu = () => setOpen(false);
+ 
   return (
     <>
       {/* Topbar */}
@@ -59,38 +66,67 @@ function Navbar() {
               <span>wilderway@yopmail.com</span>
             </div>
           </div>
-
-          <div className="cursor-pointer">Login/Signup</div>
+          <div className="flex gap-1">
+         
+                <Link to="/login" onClick={closeMenu}>
+                  Login
+                </Link>
+                <span>/</span>
+                <Link to="/signup" onClick={closeMenu}>
+                  Signup
+                </Link>
+            
+              <Link className="ml-3" to="/profile" onClick={closeMenu}>
+             <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 128 128">
+  <circle cx="64" cy="64" r="64" fill="#545454"/>
+  <circle cx="64" cy="52" r="23.5" fill="#c0c0c0"/>
+  <path fill="#c0c0c0" d="M19 109.5C28 90 45 79 64 79s36 11 45 30.5a64 64 0 0 1-90 0z"/>
+</svg>
+              </Link>
+              
+            
+          </div>
         </div>
       </div>
 
       {/* Main Navbar (sticky) */}
       <header className="sticky top-0 z-50 w-full bg-white">
-        <nav className="w-full lg:px-26 h-20 flex items-center justify-between">
-          <img src={image} alt="Wilderway Logo" className="h-12 w-auto" />
+        <nav className="w-full px-4 lg:px-26 h-20 flex items-center justify-between">
+          <Link to="/" onClick={closeMenu}>
+            <img src={image} alt="Wilderway Logo" className="h-12 w-auto" />
+          </Link>
 
           {/* Desktop Links */}
-          <ul className="hidden lg:flex items-center gap-9 font-semibold text-lg text-blue">
+          <ul className="hidden lg:flex items-center gap-9 font-semibold text-lg">
             {links.map((link) => (
-              <li key={link} className="cursor-pointer hover:text-sky-400">
-                {link}
+              <li key={link.path}>
+                <NavLink
+                  to={link.path}
+                  className={({ isActive }) =>
+                    isActive
+                      ? "text-sky-500"
+                      : "text-blue-900 hover:text-sky-400"
+                  }
+                >
+                  {link.name}
+                </NavLink>
               </li>
             ))}
           </ul>
 
           {/* Contact Button */}
-          <button
-            type="button"
-            className="hidden lg:block bg-sky-500 hover:bg-sky-600 text-white font-semibold px-6 py-2.5 rounded-md shadow-lg shadow-sky-500/30 cursor-pointer"
+          <Link
+            to="/contact"
+            className="hidden lg:block bg-sky-500 hover:bg-sky-600 text-white font-semibold px-6 py-2.5 rounded-md shadow-lg shadow-sky-500/30"
           >
             Contact Us
-          </button>
+          </Link>
 
           {/* Mobile Menu Button */}
           <button
             type="button"
             onClick={() => setOpen(!open)}
-            className="lg:hidden border border-white/50 text-blue px-3 py-2 text-sm font-semibold rounded"
+            className="lg:hidden border border-slate-300 text-blue-900 px-3 py-2 text-sm font-semibold rounded cursor-pointer"
           >
             {open ? "✕ Close" : "☰ Menu"}
           </button>
@@ -99,15 +135,21 @@ function Navbar() {
         {/* Mobile Links */}
         {open && (
           <ul className="lg:hidden bg-slate-700 text-white px-6 py-4 flex flex-col gap-4 font-semibold">
-            {[...links, "Contact Us"].map((link) => (
-              <li
-                key={link}
-                onClick={() => setOpen(false)}
-                className="cursor-pointer"
-              >
-                {link}
-              </li>
-            ))}
+            {[...links, { name: "Contact Us", path: "/contact" }].map(
+              (link) => (
+                <li key={link.path}>
+                  <NavLink
+                    to={link.path}
+                    onClick={closeMenu}
+                    className={({ isActive }) =>
+                      isActive ? "block text-sky-400" : "block"
+                    }
+                  >
+                    {link.name}
+                  </NavLink>
+                </li>
+              )
+            )}
           </ul>
         )}
       </header>
