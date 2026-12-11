@@ -13,7 +13,6 @@ function Login() {
   const [password , setpassword] = useState("")
 
 
-const navigate = useNavigate()
 
 
 

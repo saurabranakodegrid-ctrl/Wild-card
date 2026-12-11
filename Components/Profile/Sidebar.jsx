@@ -42,19 +42,19 @@ function Sidebar() {
 
       {popup && (
         <div className="fixed inset-0 flex justify-center items-center z-50 bg-slate-100/70">
-          <div className="flex flex-col items-center justify-center space-y-5 bg-white w-[500px] border border-slate-200  h-[250px] ">
+          <div className="flex flex-col items-center justify-center space-y-10 bg-white w-[500px] border border-slate-200  h-[250px] ">
             <h2 className="font-bold text-2xl text-blue-900">
               Are you sure to want to logout?
             </h2>
-            <div className="flex justify-center gap-4">
+            <div className="flex justify-center gap-6">
               <button
-                className="hover:bg-blue-500 hover:scale-110 transition-all duration-300 font-bold text-xl ease-in-out hover:p-2"
+                className="bg-blue-500 scale-110 transition-all duration-300 font-bold text-xl ease-in-out px-2"
                 onClick={() => setpopup(false)}
               >
                 LogOut
               </button>
               <button
-                className="hover:bg-blue-500 hover:scale-110 transition-all duration-300 font-bold text-xl ease-in-out hover:p-2"
+                className="bg-blue-500 scale-110 transition-all duration-300 font-bold text-xl ease-in-out py-2 px-2"
                 onClick={() => setpopup(false)}
               >
                 Cancel

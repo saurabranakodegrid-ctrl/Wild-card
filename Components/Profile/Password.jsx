@@ -18,7 +18,6 @@ function EyeIcon() {
     </svg>
   )
 }
-
 function Password() {
   return (
     
@@ -52,10 +51,10 @@ function Password() {
               <input className='w-full p-2 pr-10 border border-gray-200' type="password" placeholder='Re-enter your new password' />
               <EyeIcon />
             </div>
-
-            <div className='p-5 mx-auto'>
+  <div className='py-2 flex justify-between w-full'>
+          
               <button className='bg-[#1558b0] px-4 py-2 text-white font-bold'>Update profile</button>
-              <p className='text-center text-blue-800 py-2 font-bold'>cancel</p>
+              <p className='bg-[#1558b0] px-4 py-2 text-white font-bold'>cancel</p>
             </div>
           </div>
         </div>
